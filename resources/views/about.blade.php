@@ -58,7 +58,7 @@
                             </tr>
                             <tr>
                                 <td class="fw-bold text-secondary ps-0">Database</td>
-                                <td class="text-dark">: MariaDB / MySQL</td>
+                                <td class="text-dark">: MySQL</td>
                             </tr>
                             <tr>
                                 <td class="fw-bold text-secondary ps-0">Text Editor</td>
