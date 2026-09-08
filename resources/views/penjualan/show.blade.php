@@ -10,7 +10,12 @@
             <i class="bi bi-info-circle me-1"></i> Informasi lengkap transaksi dan daftar item produk
         </div>
     </div>
-    <div>
+    <div class="d-flex align-items-center gap-2">
+        <!-- Tombol Cetak / Print -->
+        <button onclick="window.print()" class="btn d-inline-flex align-items-center gap-2" style="background: #0284c7; color: #ffffff; border: 1px solid #0284c7; font-weight: 700; border-radius: 10px; padding: 0.5rem 1rem;">
+            <i class="bi bi-printer"></i> Cetak Struk
+        </button>
+        
         <a href="{{ route('penjualan.index') }}" class="btn d-inline-flex align-items-center gap-2" style="background: #faf5ee; color: #78350f; border: 1px solid #f1e5d7; font-weight: 700; border-radius: 10px; padding: 0.5rem 1rem;">
             <i class="bi bi-arrow-left"></i> Kembali
         </a>
@@ -119,4 +124,30 @@
         </table>
     </div>
 </div>
+
+<!-- Styling khusus saat halaman dicetak (Print) -->
+<style>
+@media print {
+    /* Sembunyikan tombol aksi dan navigasi bawaan layout web */
+    .top-header button, 
+    .top-header a, 
+    .sidebar, 
+    .navbar, 
+    footer {
+        display: none !important;
+    }
+    
+    /* Maksimalkan lebar kartu detail saat diprint */
+    body {
+        background-color: white !important;
+        -webkit-print-color-adjust: exact;
+    }
+    
+    .custom-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+}
+</style>
 @endsection
