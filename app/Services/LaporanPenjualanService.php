@@ -28,12 +28,12 @@ class LaporanPenjualanService
         ];
     }
 
-    public function produkTerlarisHariIni(int $limit = 5)
+    public function produkTerlarisMingguan(int $limit = 5)
     {
         return DB::table('item_penjualan')
             ->join('penjualan', 'penjualan.id', '=', 'item_penjualan.penjualan_id')
             ->join('produk', 'produk.id', '=', 'item_penjualan.produk_id')
-            ->whereDate('penjualan.created_at', Carbon::today())
+            ->where('penjualan.created_at', '>=', Carbon::now()->subDays(7))
             ->where('penjualan.status', 'COMPLETED')
             ->groupBy('produk.id', 'produk.nama', 'produk.stok')
             ->select(

@@ -169,7 +169,7 @@
     </div>
 
     <div class="section-header fw-bold text-uppercase mb-3" style="font-size: 0.8rem; color: #92400e; letter-spacing: 0.05em;">
-        <i class="bi bi-star-fill text-warning me-1"></i> Produk Terlaris
+        <i class="bi bi-star-fill text-warning me-1"></i> Produk Terlaris Mingguan
     </div>
 
     <div class="row g-3 mb-4">
@@ -200,7 +200,7 @@
                             @empty
                             <tr>
                                 <td colspan="3" class="text-muted text-center py-4">
-                                    Belum ada transaksi terlaris hari ini.
+                                    Belum ada transaksi terlaris minggu ini.
                                 </td>
                             </tr>
                             @endforelse

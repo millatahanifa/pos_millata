@@ -32,6 +32,13 @@ class ProdukController extends Controller
         return view('produk.index', compact('products'));
     }
 
+    // ---> TAMBAHKAN FUNGSI INI UNTUK HALAMAN PENGUNJUNG <---
+    public function katalogPengunjung()
+    {
+        $products = Produk::latest()->paginate(12);
+        return view('katalog', compact('products'));
+    }
+
     public function create()
     {
         $this->authorize('create', Produk::class);

@@ -35,7 +35,7 @@
                         <input type="text"
                             name="search"
                             value="{{ request('search') }}"
-                            class="form-control rounded-3 ps-3 py-2"
+                            class="form-control rounded-3 ps-3 py-2 shadow-none"
                             placeholder="Cari produk..."
                             style="border-color: #f1e5d7; background-color: #ffffff; font-size: 0.9rem;"
                             onkeyup="this.form.submit()">
@@ -68,7 +68,7 @@
 
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                         <input type="number" name="quantity" value="1" min="1" max="{{ $product->stok }}"
-                            class="form-control form-control-sm text-center {{ $sale->status === 'COMPLETED' ? 'readonly' : '' }}"
+                            class="form-control form-control-sm text-center shadow-none {{ $sale->status === 'COMPLETED' ? 'readonly' : '' }}"
                             style="width: 55px; border-radius: 8px; border-color: #f1e5d7; font-size: 0.85rem;">
 
                         <button type="submit" class="btn btn-sm text-white {{ $sale->status === 'COMPLETED' ? 'disabled' : '' }}" 
@@ -86,55 +86,65 @@
         <div class="custom-card p-3 p-md-4" style="height: 78vh; display: flex; flex-direction: column; background: #fffaf5; border: 1px solid #f1e5d7; border-radius: 14px; box-shadow: 0 6px 18px rgba(58, 26, 5, 0.04);">
             <h5 class="fw-bold mb-3" style="color: var(--primary-dark, #3a1a05);">Keranjang Belanja</h5>
 
-            <div class="table-responsive flex-grow-1 mb-3" style="overflow-y: auto;">
+            <div class="table-responsive flex-grow-1 mb-3 rounded-3" style="overflow-y: auto; border: 1px solid #f9efe3;">
                 <table class="table align-middle table-hover mb-0" style="font-size: 0.875rem;">
-                    <thead class="table-light text-uppercase text-secondary" style="font-size: 0.75rem;">
+                    <thead style="background-color: #faf5ee; position: sticky; top: 0; z-index: 1;">
                         <tr>
-                            <th class="py-2">Produk</th>
-                            <th class="py-2" style="white-space: nowrap;">Harga</th>
-                            <th class="py-2 text-center" style="width: 65px;">Jml</th>
-                            <th class="py-2" style="white-space: nowrap;">Subtotal</th>
-                            <th class="py-2 text-center">Aksi</th>
+                            <th class="py-2.5 px-3 text-secondary text-uppercase" style="font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px;">Produk</th>
+                            <th class="py-2.5 px-3 text-secondary text-uppercase" style="font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap;">Harga</th>
+                            <th class="py-2.5 px-2 text-center text-secondary text-uppercase" style="font-size: 0.7rem; font-weight: 800; width: 65px;">Jml</th>
+                            <th class="py-2.5 px-3 text-secondary text-uppercase" style="font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap;">Subtotal</th>
+                            <th class="py-2.5 px-3 text-center text-secondary text-uppercase" style="font-size: 0.7rem; font-weight: 800;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($sale->itemPenjualan as $item)
                         <tr>
-                            <td class="fw-semibold">
+                            <td class="fw-semibold px-3 py-2">
                                 <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-3 overflow-hidden d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background: #f7efe7; border: 1px solid #f1e5d7; flex-shrink: 0;">
+                                    <div class="rounded-3 overflow-hidden d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background: #f7efe7; border: 1px solid #f1e5d7; flex-shrink: 0;">
                                         @if(!empty($item->produk->foto))
                                             <img src="{{ asset('storage/' . $item->produk->foto) }}" alt="{{ $item->produk->nama ?? '-' }}" style="width: 100%; height: 100%; object-fit: cover;">
                                         @else
                                             <span class="text-muted" style="font-size: 0.55rem;">Foto</span>
                                         @endif
                                     </div>
-                                    <span class="text-truncate" style="max-width: 110px;" title="{{ $item->produk->nama ?? '-' }}">{{ $item->produk->nama ?? '-' }}</span>
+                                    <span class="text-truncate text-dark" style="max-width: 110px; font-weight: 600;" title="{{ $item->produk->nama ?? '-' }}">{{ $item->produk->nama ?? '-' }}</span>
                                 </div>
                             </td>
-                            <td style="white-space: nowrap;">Rp {{ number_format($item->harga_satuan, 0, ',', '.') }}</td>
-                            <td>
+                            <td class="px-3 py-2 text-muted" style="white-space: nowrap; font-size: 0.825rem;">Rp {{ number_format($item->harga_satuan, 0, ',', '.') }}</td>
+                            <td class="px-2 py-2 text-center">
                                 <form method="POST" action="{{ route('itempenjualan.update', $item->id) }}">
                                     @csrf @method('PUT')
                                     <input type="number" name="quantity"
                                         value="{{ $item->kuantitas }}"
                                         min="1"
-                                        class="form-control form-control-sm text-center p-1"
-                                        style="border-radius: 6px; border-color: #f1e5d7; font-size: 0.8rem;"
+                                        class="form-control form-control-sm text-center mx-auto shadow-none"
+                                        style="width: 50px; border-radius: 8px; border-color: #f1e5d7; font-size: 0.8rem; background-color: #fdfbf7;"
                                         onchange="this.form.submit()">
                                 </form>
                             </td>
-                            <td class="fw-bold text-dark" style="white-space: nowrap;">Rp {{ number_format($item->subtotal, 0, ',', '.') }}</td>
-                            <td class="text-center">
+                            <td class="px-3 py-2 fw-bold text-dark" style="white-space: nowrap; font-size: 0.85rem;">Rp {{ number_format($item->subtotal, 0, ',', '.') }}</td>
+                            <td class="px-3 py-2 text-center">
                                 <form method="POST" action="{{ route('itempenjualan.destroy', $item->id) }}" class="d-inline">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm py-0 px-2" style="border-radius: 6px; font-size: 0.7rem;">Hapus</button>
+                                    <button type="submit" class="btn btn-light text-danger btn-sm p-1 d-inline-flex align-items-center justify-content-center shadow-none" style="border-radius: 8px; width: 28px; height: 28px; border: 1px solid #fee2e2; background-color: #fff5f5;" title="Hapus Item">
+                                        <i class="bi bi-trash3" style="font-size: 0.8rem;"></i>
+                                    </button>
                                 </form>
                             </td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="text-center py-5 text-muted">Keranjang masih kosong</td>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="text-muted d-flex flex-column align-items-center justify-content-center gap-1">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center mb-1" style="width: 48px; height: 48px; background: #faf5ee; color: #b45309;">
+                                        <i class="bi bi-basket2 fs-5"></i>
+                                    </div>
+                                    <span style="font-size: 0.875rem; font-weight: 600; color: #78350f;">Keranjang masih kosong</span>
+                                    <span style="font-size: 0.75rem;" class="text-muted">Silakan pilih produk di sebelah kiri untuk mulai transaksi.</span>
+                                </div>
+                            </td>
                         </tr>
                         @endforelse
                     </tbody>
@@ -142,24 +152,54 @@
             </div>
 
             <div class="pt-3 border-top mt-auto" style="border-color: #f1e5d7 !important;">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span class="fw-bold text-muted" style="font-size: 0.9rem;">Total Pembayaran:</span>
-                    <span class="fs-5 fw-bold" style="color: #78350f;">Rp {{ number_format($sale->total_pembayaran, 0, ',', '.') }}</span>
+                <div class="d-flex justify-content-between align-items-center mb-3 px-1">
+                    <span class="fw-bold text-muted" style="font-size: 0.875rem;">Total Pembayaran:</span>
+                    <span class="fs-4 fw-bold" style="color: #78350f; letter-spacing: -0.5px;">Rp {{ number_format($sale->total_pembayaran, 0, ',', '.') }}</span>
                 </div>
 
                 <form id="checkout-form-{{ $sale->id }}" method="POST" action="{{ route('penjualan.update', $sale->id) }}">
                     @csrf
                     @method('PUT')
 
-                    <select name="payment_method" class="form-select mb-2" style="border-radius: 10px; border-color: #f1e5d7; background-color: #ffffff; font-size: 0.9rem;" required>
-                        <option value="">-- Pilih Metode Pembayaran --</option>
-                        <option value="CASH" {{ $sale->metode_pembayaran == 'CASH' ? 'selected' : '' }}>Tunai (Cash)</option>
-                        <option value="QRIS" {{ $sale->metode_pembayaran == 'QRIS' ? 'selected' : '' }}>QRIS</option>
-                    </select>
+                    <input type="hidden" id="rawTotalPembayaran" value="{{ $sale->total_pembayaran }}">
 
-                    <button type="submit" class="btn text-white w-100 py-2 shadow-sm {{ $sale->status == 'COMPLETED' ? 'disabled' : '' }}" 
-                        style="background: #10b981; border-radius: 10px; font-weight: 700; font-size: 0.9rem;">
-                        Selesaikan Transaksi (Checkout)
+                    <!-- Metode Pembayaran -->
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary mb-1.5" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Metode Pembayaran</label>
+                        <input type="hidden" name="payment_method" id="paymentMethodInput" value="{{ old('payment_method', $sale->metode_pembayaran) }}" required>
+                        
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button type="button" class="btn w-100 py-2 payment-btn d-flex align-items-center justify-content-center gap-2 shadow-none" data-value="CASH" style="border-radius: 10px; font-size: 0.875rem; font-weight: 600; border: 1px solid #f1e5d7; background-color: #ffffff; color: #3a1a05;">
+                                    <i class="bi bi-cash-coin fs-6 text-success"></i> Tunai (Cash)
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="btn w-100 py-2 payment-btn d-flex align-items-center justify-content-center gap-2 shadow-none" data-value="QRIS" style="border-radius: 10px; font-size: 0.875rem; font-weight: 600; border: 1px solid #f1e5d7; background-color: #ffffff; color: #3a1a05;">
+                                    <i class="bi bi-qr-code-scan fs-6 text-primary"></i> QRIS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Khusus Pembayaran CASH -->
+                    <div id="cashFields" style="display: none;" class="p-3 mb-3 rounded-3 bg-white border" style="border-color: #f1e5d7 !important;">
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold text-secondary mb-1" style="font-size: 0.75rem;">Uang Dibayar (Rp)</label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-white text-muted border-end-0 shadow-none" style="border-color: #f1e5d7; border-radius: 8px 0 0 8px;">Rp</span>
+                                <input type="number" name="uang_bayar" id="uangBayar" class="form-control shadow-none border-start-0 ps-1" placeholder="0" value="{{ $sale->uang_bayar }}" style="border-color: #f1e5d7; border-radius: 0 8px 8px 0; font-weight: 600;">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label small fw-bold text-secondary mb-1" style="font-size: 0.75rem;">Kembalian</label>
+                            <input type="text" id="uangKembalianDisplay" class="form-control form-control-sm bg-light fw-bold text-success shadow-none" readonly value="Rp 0" style="border-radius: 8px; border-color: #f1e5d7;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn text-white w-100 py-2.5 shadow-sm d-flex align-items-center justify-content-center gap-2 {{ $sale->status == 'COMPLETED' ? 'disabled' : '' }}" 
+                        style="background: #059669; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: none; transition: all 0.2s;">
+                        <i class="bi bi-check-circle-fill"></i> Selesaikan Transaksi (Checkout)
                     </button>
                 </form>
 
@@ -167,9 +207,9 @@
                     @csrf
                     @method('DELETE')
 
-                    <button type="button" onclick="confirmCancelSale({{ $sale->id }})" class="btn btn-outline-danger w-100 py-2 {{ $sale->status == 'COMPLETED' ? 'disabled' : '' }}" 
-                        style="border-radius: 10px; font-weight: 600; font-size: 0.85rem;">
-                        Batalkan Transaksi
+                    <button type="button" onclick="confirmCancelSale({{ $sale->id }})" class="btn w-100 py-2 {{ $sale->status == 'COMPLETED' ? 'disabled' : '' }}" 
+                        style="border-radius: 10px; font-weight: 600; font-size: 0.85rem; background-color: #fff5f5; color: #dc2626; border: 1px solid #fee2e2;">
+                        <i class="bi bi-x-circle me-1"></i> Batalkan Transaksi
                     </button>
                 </form>
             </div>
@@ -190,6 +230,84 @@
             customClass: { popup: 'rounded-4' }
         });
     @endif
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const paymentBtns = document.querySelectorAll('.payment-btn');
+        const paymentMethodInput = document.getElementById('paymentMethodInput');
+        const cashFields = document.getElementById('cashFields');
+        const uangBayarInput = document.getElementById('uangBayar');
+        const uangKembalianDisplay = document.getElementById('uangKembalianDisplay');
+        const rawTotalInput = document.getElementById('rawTotalPembayaran');
+
+        function updatePaymentUI(selectedVal) {
+            paymentBtns.forEach(btn => {
+                if (btn.getAttribute('data-value') === selectedVal) {
+                    btn.style.backgroundColor = '#faf5ee';
+                    btn.style.borderColor = '#3a1a05';
+                    btn.style.color = '#3a1a05';
+                    btn.style.boxShadow = '0 0 0 2px rgba(58, 26, 5, 0.15)';
+                } else {
+                    btn.style.backgroundColor = '#ffffff';
+                    btn.style.borderColor = '#f1e5d7';
+                    btn.style.color = '#3a1a05';
+                    btn.style.boxShadow = 'none';
+                }
+            });
+
+            if (selectedVal === 'CASH') {
+                cashFields.style.display = 'block';
+                uangBayarInput.required = true;
+            } else {
+                cashFields.style.display = 'none';
+                uangBayarInput.required = false;
+                uangBayarInput.value = '';
+                uangKembalianDisplay.value = 'Rp 0';
+            }
+        }
+
+        paymentBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const val = this.getAttribute('data-value');
+                paymentMethodInput.value = val;
+                updatePaymentUI(val);
+                if(val === 'CASH') {
+                    hitungKembalian();
+                }
+            });
+        });
+
+        if (paymentMethodInput.value) {
+            updatePaymentUI(paymentMethodInput.value);
+        }
+
+        function hitungKembalian() {
+            let total = parseFloat(rawTotalInput.value) || 0;
+            let bayar = parseFloat(uangBayarInput.value) || 0;
+            let kembalian = bayar - total;
+
+            if (bayar === 0 && !uangBayarInput.value) {
+                uangKembalianDisplay.value = 'Rp 0';
+                uangKembalianDisplay.classList.remove('text-danger', 'text-success');
+                return;
+            }
+
+            if (kembalian >= 0) {
+                uangKembalianDisplay.value = 'Rp ' + kembalian.toLocaleString('id-ID');
+                uangKembalianDisplay.classList.remove('text-danger');
+                uangKembalianDisplay.classList.add('text-success');
+            } else {
+                uangKembalianDisplay.value = 'Uang kurang Rp ' + Math.abs(kembalian).toLocaleString('id-ID');
+                uangKembalianDisplay.classList.remove('text-success');
+                uangKembalianDisplay.classList.add('text-danger');
+            }
+        }
+
+        if(paymentMethodInput.value === 'CASH' && uangBayarInput.value) {
+            hitungKembalian();
+        }
+
+        uangBayarInput.addEventListener('input', hitungKembalian);
+    });
 
     function confirmCancelSale(id) {
         Swal.fire({
@@ -215,4 +333,4 @@
         });
     }
 </script>
-@endpush
+@endpush 

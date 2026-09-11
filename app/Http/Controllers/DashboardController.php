@@ -21,7 +21,7 @@ class DashboardController extends Controller
         return view('dashboard', [
             'tanggalHariIni' => Carbon::now(),
             'ringkasan' => $ringkasan,
-            'produkTerlaris' => $this->laporanService->produkTerlarisHariIni(),
+            'produkTerlaris' => $this->laporanService->produkTerlarisMingguan(),
             'produkStokRendah' => $this->stokService->produkStokRendah(),
             'produkStokHabis' => $this->stokService->produkStokHabis(),
         ]);

@@ -49,6 +49,25 @@
                         {{ $penjualan->metode_pembayaran }}
                     </td>
                 </tr>
+
+                {{-- Tampilkan Uang Bayar dan Kembalian Khusus untuk Metode CASH --}}
+                @if($penjualan->metode_pembayaran === 'CASH')
+                <tr>
+                    <td class="fw-bold text-muted" style="padding: 0.6rem 0; font-size: 0.875rem; white-space: nowrap;">Uang Dibayar</td>
+                    <td style="padding: 0.6rem 0;">:</td>
+                    <td class="fw-semibold text-dark" style="padding: 0.6rem 0; font-size: 0.875rem;">
+                        Rp {{ number_format($penjualan->uang_bayar ?? 0, 0, ',', '.') }}
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fw-bold text-muted" style="padding: 0.6rem 0; font-size: 0.875rem; white-space: nowrap;">Kembalian</td>
+                    <td style="padding: 0.6rem 0;">:</td>
+                    <td class="fw-semibold text-success" style="padding: 0.6rem 0; font-size: 0.875rem;">
+                        Rp {{ number_format($penjualan->kembalian ?? 0, 0, ',', '.') }}
+                    </td>
+                </tr>
+                @endif
+
                 <tr>
                     <td class="fw-bold text-muted" style="padding: 0.6rem 0; font-size: 0.875rem; white-space: nowrap;">Status</td>
                     <td style="padding: 0.6rem 0;">:</td>

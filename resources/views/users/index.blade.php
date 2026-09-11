@@ -25,7 +25,7 @@
                 name="search"
                 value="{{ request('search') }}"
                 class="form-control border-end-0"
-                placeholder="Search username or email"
+                placeholder="Cari nama atau email"
                 style="border-radius: 12px 0 0 12px; border-color: #f1e5d7; padding: 0.65rem 1rem;"
             >
             <button class="btn btn-outline-secondary px-4" type="submit" style="border-radius: 0 12px 12px 0; border-color: #f1e5d7; background: #faf5ee; color: #78350f; font-weight: 600;">
@@ -51,10 +51,9 @@
                     <td class="fw-bold" style="padding: 0.9rem 1rem; font-size: 0.875rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">{{ $users->firstItem() + $loop->index }}</td>
                     <td class="fw-semibold text-truncate" style="padding: 0.9rem 1rem; font-size: 0.875rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6;">{{ $user->name }}</td>
                     <td class="text-truncate" style="padding: 0.9rem 1rem; font-size: 0.875rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6;">{{ $user->email }}</td>
+                    {{-- ROLE DIUBAH JADI TEKS BIASA TANPA BACKGROUND KOTAK WARNA --}}
                     <td style="padding: 0.9rem 1rem; font-size: 0.875rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">
-                        <span style="background-color: #fef3c7; color: #b45309; font-weight: 700; padding: 0.35em 0.75em; border-radius: 8px; font-size: 0.75rem;">
-                            {{ $user->role->name ?? '-' }}
-                        </span>
+                        {{ $user->role->name ?? '-' }}
                     </td>
                     <td class="text-end" style="padding: 0.9rem 1rem; font-size: 0.875rem; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">
                         <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm fw-bold text-white px-3 me-1" style="border-radius: 8px; background-color: #f59e0b; border: none;">

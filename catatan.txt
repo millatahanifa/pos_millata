@@ -1,0 +1,14 @@
+Cara clone github :
+
+Download mariadb (kalo gaada)
+git clone https://github.com/millatahanifa/pos_millata.git pos-doang
+composer install / composer update
+npm install 
+Buat database,
+    CREATE DATABASE pos_millata;
+copy .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan migrate:fresh --seed
+php artisan storage:link
+

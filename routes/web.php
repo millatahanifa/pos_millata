@@ -8,6 +8,9 @@ use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\UserController;
 
+// Route untuk halaman utama pengunjung (Bisa diakses siapa saja tanpa login)
+Route::get('/', [ProdukController::class, 'katalogPengunjung'])->name('katalog');
+
 // Route yang bisa diakses ketika user belum login
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'index'])->name('login');

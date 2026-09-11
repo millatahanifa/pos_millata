@@ -46,11 +46,15 @@ class PenjualanController extends Controller
         return redirect()->route('penjualan.pos', $sale->id);
     }
 
-    // Halaman POS tempat kasir memilih produk & melihat keranjang
-    public function pos($id)
+    // Halaman POS tempat kasir memilih produk & melihat keranjang (Dilengkapi Pencarian)
+    public function pos(Request $request, $id)
     {
         $sale = Penjualan::with('itemPenjualan.produk')->findOrFail($id);
-        $products = Produk::all();
+        
+        $search = $request->input('search');
+        $products = Produk::when($search, function ($query, $search) {
+            return $query->where('nama', 'like', '%' . $search . '%');
+        })->get();
 
         return view('penjualan.create', compact('sale', 'products'));
     }
@@ -81,7 +85,8 @@ class PenjualanController extends Controller
     public function update(Request $request, Penjualan $penjualan)
     {
         $request->validate([
-            'payment_method' => 'required|in:CASH,QRIS'
+            'payment_method' => 'required|in:CASH,QRIS',
+            'uang_bayar'     => 'required_if:payment_method,CASH|nullable|numeric|min:0'
         ]);
 
         if ($penjualan->status !== 'OPEN') {
@@ -92,12 +97,21 @@ class PenjualanController extends Controller
             return back()->with('error', 'Keranjang masih kosong');
         }
 
-        DB::transaction(function () use ($penjualan, $request) {
-            $total = $penjualan->itemPenjualan()->sum('subtotal');
+        $total = $penjualan->itemPenjualan()->sum('subtotal');
+        $uangBayar = $request->uang_bayar ?? $total;
+        $kembalian = $uangBayar - $total;
 
+        // Validasi jika uang cash kurang dari total pembayaran
+        if ($request->payment_method === 'CASH' && $uangBayar < $total) {
+            return back()->with('error', 'Uang yang dibayarkan kurang dari total pembayaran!');
+        }
+
+        DB::transaction(function () use ($penjualan, $request, $total, $uangBayar, $kembalian) {
             $penjualan->update([
                 'metode_pembayaran' => $request->payment_method,
                 'total_pembayaran'  => $total,
+                'uang_bayar'        => $request->payment_method === 'CASH' ? $uangBayar : null,
+                'kembalian'         => $request->payment_method === 'CASH' ? $kembalian : null,
                 'status'            => 'COMPLETED'
             ]);
         });

@@ -72,10 +72,9 @@
                     <td class="fw-semibold" style="padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6; min-width: 140px;">{{ $product->nama }}</td>
                     <td style="padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">Rp {{ number_format($product->harga_beli, 0, ',', '.') }}</td>
                     <td style="padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">Rp {{ number_format($product->harga_jual, 0, ',', '.') }}</td>
+                    {{-- STOK DIUBAH JADI TEKS BIASA TANPA BACKGROUND KOTAK WARNA --}}
                     <td style="padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">
-                        <span class="badge" style="background-color: #fef3c7; color: #b45309; font-weight: 700; padding: 0.35em 0.75em; border-radius: 8px; font-size: 0.75rem;">
-                            {{ $product->stok }}
-                        </span>
+                        {{ $product->stok }}
                     </td>
                     <td class="text-end" style="padding: 0.85rem 0.75rem; font-size: 0.85rem; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">
                         <div class="d-flex justify-content-end gap-1">

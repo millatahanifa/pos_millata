@@ -13,9 +13,7 @@
     <div class="d-flex flex-wrap align-items-center gap-2">
         {{-- TOMBOL INI HANYA AKAN MUNCUL JIKA YANG LOGIN ADALAH ADMIN --}}
         @if(auth()->check() && auth()->user()->role === 'admin')
-        <a href="{{ route('admin.penjualan.rekap') }}" class="btn d-inline-flex align-items-center gap-2" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: white; border: none; font-weight: 700; border-radius: 10px; padding: 0.5rem 1rem; box-shadow: 0 4px 10px rgba(180, 83, 9, 0.2); width: auto;">
-            <i class="bi bi-calendar-check-fill"></i> Rekap Bulanan
-        </a>
+        
         @endif
 
         <a href="{{ route('penjualan.create') }}" class="btn d-inline-flex align-items-center gap-2" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: white; border: none; font-weight: 700; border-radius: 10px; padding: 0.5rem 1rem; box-shadow: 0 4px 10px rgba(3, 105, 161, 0.2); width: auto;">
