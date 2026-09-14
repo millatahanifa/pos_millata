@@ -58,7 +58,7 @@
 <div class="row g-3 mb-3">
     <div class="col-md-6">
         <label class="form-label fw-semibold" style="color: var(--primary-dark); font-size: 0.875rem;">
-            Harga Beli
+            Harga Pokok
         </label>
         <div class="input-group">
             <span class="input-group-text" style="background-color: #faf5ee; border-color: #f1e5d7; border-radius: 12px 0 0 12px; color: var(--primary-dark); font-weight: 600; font-size: 0.85rem;">Rp</span>

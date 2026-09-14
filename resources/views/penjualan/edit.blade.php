@@ -197,6 +197,15 @@
                         </div>
                     </div>
 
+                    <!-- Tampilan Gambar QRIS Asli -->
+                    <div id="qrisFields" style="display: none;" class="p-2 mb-2 text-center rounded-3 bg-white border" style="border-color: #f1e5d7 !important;">
+                        <div class="fw-bold text-secondary mb-1" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;">Scan Barcode QRIS</div>
+                        <div class="p-1 bg-light d-inline-block rounded mb-1">
+                            <img src="{{ asset('img/barcode.jpeg') }}" alt="QRIS Bubu Bakery" style="width: 130px; height: 130px; object-fit: contain; display: block; margin: 0 auto;">
+                        </div>
+                        <div class="text-muted" style="font-size: 0.7rem;">Scan pakai DANA, OVO, atau M-Banking</div>
+                    </div>
+
                     <button type="submit" class="btn text-white w-100 py-2.5 shadow-sm d-flex align-items-center justify-content-center gap-2 {{ $sale->status == 'COMPLETED' ? 'disabled' : '' }}" 
                         style="background: #059669; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: none; transition: all 0.2s;">
                         <i class="bi bi-check-circle-fill"></i> Selesaikan Transaksi (Checkout)
@@ -235,6 +244,7 @@
         const paymentBtns = document.querySelectorAll('.payment-btn');
         const paymentMethodInput = document.getElementById('paymentMethodInput');
         const cashFields = document.getElementById('cashFields');
+        const qrisFields = document.getElementById('qrisFields');
         const uangBayarInput = document.getElementById('uangBayar');
         const uangKembalianDisplay = document.getElementById('uangKembalianDisplay');
         const rawTotalInput = document.getElementById('rawTotalPembayaran');
@@ -256,9 +266,17 @@
 
             if (selectedVal === 'CASH') {
                 cashFields.style.display = 'block';
+                qrisFields.style.display = 'none';
                 uangBayarInput.required = true;
+            } else if (selectedVal === 'QRIS') {
+                cashFields.style.display = 'none';
+                qrisFields.style.display = 'block';
+                uangBayarInput.required = false;
+                uangBayarInput.value = '';
+                uangKembalianDisplay.value = 'Rp 0';
             } else {
                 cashFields.style.display = 'none';
+                qrisFields.style.display = 'none';
                 uangBayarInput.required = false;
                 uangBayarInput.value = '';
                 uangKembalianDisplay.value = 'Rp 0';
@@ -333,4 +351,4 @@
         });
     }
 </script>
-@endpush 
+@endpush

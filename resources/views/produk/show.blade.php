@@ -38,7 +38,7 @@
                             <td class="py-2 fw-semibold" style="color: var(--primary-dark); font-size: 1rem;">: {{ $product->user->name ?? '-' }}</td>
                         </tr>
                         <tr>
-                            <th class="ps-0 py-2 text-muted" style="font-size: 1rem;">Harga Beli</th>
+                            <th class="ps-0 py-2 text-muted" style="font-size: 1rem;">Harga Pokok</th>
                             <td class="py-2 fw-semibold" style="color: var(--primary-dark); font-size: 1rem;">: Rp {{ number_format($product->harga_beli, 0, ',', '.') }}</td>
                         </tr>
                         <tr>
