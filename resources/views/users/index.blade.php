@@ -83,7 +83,7 @@
 
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mt-4 pt-3 border-top" style="border-color: #f1e5d7 !important;">
         <div class="text-muted" style="font-size: 0.875rem;">
-            Showing <span class="fw-bold text-dark">{{ $users->firstItem() ?? 0 }}</span> to <span class="fw-bold text-dark">{{ $users->lastItem() ?? 0 }}</span> of <span class="fw-bold text-dark">{{ $users->total() }}</span> results
+            Menampilkan <span class="fw-bold text-dark">{{ $users->firstItem() ?? 0 }}</span> sampai <span class="fw-bold text-dark">{{ $users->lastItem() ?? 0 }}</span> dari <span class="fw-bold text-dark">{{ $users->total() }}</span> data
         </div>
         <div class="custom-pagination">
             {{ $users->appends(request()->query())->onEachSide(1)->links('pagination::simple-bootstrap-4') }}

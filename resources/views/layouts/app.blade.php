@@ -165,7 +165,7 @@
 @unless (request()->routeIs('login'))
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
         <div class="container-fluid px-0">
-            <a href="{{ route('dashboard') }}" class="navbar-brand d-flex align-items-center gap-2 m-0 text-decoration-none">
+            <a href="{{ route('about') }}" class="navbar-brand d-flex align-items-center gap-2 m-0 text-decoration-none">
                 <div class="brand-badge">
                     <i class="bi bi-cake2"></i>
                 </div>

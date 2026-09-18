@@ -32,10 +32,20 @@ class ProdukController extends Controller
         return view('produk.index', compact('products'));
     }
 
-    // ---> TAMBAHKAN FUNGSI INI UNTUK HALAMAN PENGUNJUNG <---
-    public function katalogPengunjung()
+    public function katalogPengunjung(Request $request)
     {
-        $products = Produk::latest()->paginate(12);
+        $keyword = $request->input('search');
+
+        if ($keyword) {
+            $products = Produk::where('nama', 'like', '%' . $keyword . '%')
+                ->latest()
+                ->get();
+        } else {
+            $products = Produk::latest()
+                ->take(8)
+                ->get();
+        }
+
         return view('katalog', compact('products'));
     }
 

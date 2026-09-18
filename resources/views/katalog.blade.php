@@ -42,11 +42,26 @@
 
     <!-- Grid Katalog Produk -->
     <main id="katalog" class="px-8 py-16 max-w-7xl mx-auto border-t border-[#EEDFC5]">
-        <div class="flex justify-between items-end mb-10">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#8C6D53]">Our Products</span>
                 <h3 class="text-2xl font-black uppercase tracking-tight mt-1 text-[#3D2314]">Koleksi Menu Pilihan</h3>
             </div>
+            
+            <!-- Form Search -->
+            <form action="{{ route('katalog') }}#katalog" method="GET" class="flex items-center gap-2 w-full md:w-auto">
+                <div class="relative w-full md:w-72">
+                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama menu..." 
+                        class="w-full bg-white border border-[#EEDFC5] px-4 py-2.5 text-xs rounded-xl focus:outline-none focus:border-[#5C3A21] text-[#3D2314] placeholder-[#8C6D53]">
+                </div>
+                <button type="submit" class="bg-[#5C3A21] text-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-xl hover:bg-[#3D2314] transition shrink-0">
+                    Cari
+                </button>
+                @if(request('search'))
+                    <a href="{{ route('katalog') }}#katalog" class="bg-[#EEDFC5] text-[#5C3A21] px-4 py-2.5 text-xs font-bold uppercase tracking-widest rounded-xl hover:bg-[#d8c3a1] transition shrink-0">
+                        Reset
+                    </a>
+                @endif
+            </form>
         </div>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -67,14 +82,15 @@
                 </div>
             @empty
                 <div class="col-span-full py-16 text-center bg-white rounded-2xl border border-[#EEDFC5]">
-                    <p class="text-[#8C6D53] text-sm uppercase tracking-widest">Belum ada produk yang ditambahkan oleh admin.</p>
+                    <p class="text-[#8C6D53] text-sm uppercase tracking-widest">
+                        @if(request('search'))
+                            Menu "{{ request('search') }}" tidak ditemukan.
+                        @else
+                            Belum ada produk yang ditambahkan oleh admin.
+                        @endif
+                    </p>
                 </div>
             @endforelse
-        </div>
-
-        <!-- Pagination -->
-        <div class="mt-12 flex justify-center">
-            {{ $products->links() }}
         </div>
     </main>
 
