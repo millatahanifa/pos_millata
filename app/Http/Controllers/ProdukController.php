@@ -65,6 +65,9 @@ class ProdukController extends Controller
         $data = [
             'user_id'    => Auth::id(),
             'nama'       => $dataReq['nama'] ?? '',
+            'bahan'      => $dataReq['bahan'] ?? null,      // Disimpan
+            'selai'      => $dataReq['selai'] ?? null,      // Disimpan
+            'deskripsi'  => $dataReq['deskripsi'] ?? null,  // Disimpan
             'harga_beli' => $dataReq['harga_beli'] ?? 0,
             'harga_jual' => $dataReq['harga_jual'] ?? 0,
             'stok'       => $dataReq['stok'] ?? 0,
@@ -105,6 +108,9 @@ class ProdukController extends Controller
 
         $data = [
             'nama'       => $dataReq['nama'] ?? $produk->nama,
+            'bahan'      => $dataReq['bahan'] ?? $produk->bahan,          
+            'selai'      => $dataReq['selai'] ?? $produk->selai,          
+            'deskripsi'  => $dataReq['deskripsi'] ?? $produk->deskripsi,  
             'harga_beli' => $dataReq['harga_beli'] ?? $produk->harga_beli,
             'harga_jual' => $dataReq['harga_jual'] ?? $produk->harga_jual,
             'stok'       => $dataReq['stok'] ?? $produk->stok,

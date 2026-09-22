@@ -16,6 +16,9 @@ class UpdateRequest extends FormRequest
         return [
             'foto'       => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'nama'       => 'required|string|max:255',
+            'bahan'      => 'nullable|string|max:255',      
+            'selai'      => 'nullable|string|max:255',      
+            'deskripsi'  => 'nullable|string',              
             'harga_beli' => 'required|integer|min:0',
             'harga_jual' => 'required|integer|min:0',
             'stok'       => 'required|integer|min:0',

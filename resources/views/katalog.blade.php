@@ -66,7 +66,7 @@
         
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             @forelse($products as $product)
-                <div class="group cursor-pointer flex flex-col bg-white p-4 rounded-2xl border border-[#EEDFC5] shadow-2xs hover:shadow-md transition">
+                <div class="group flex flex-col bg-white p-4 rounded-2xl border border-[#EEDFC5] shadow-2xs hover:shadow-md transition">
                     <div class="bg-[#FAF6F0] aspect-square mb-4 overflow-hidden rounded-xl flex items-center justify-center relative">
                         @if($product->foto)
                             <img src="{{ asset('storage/' . $product->foto) }}" alt="{{ $product->nama }}" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
@@ -77,12 +77,34 @@
                             Stok: {{ $product->stok }}
                         </div>
                     </div>
-                    <h4 class="font-bold text-sm tracking-wide text-[#3D2314]">{{ $product->nama }}</h4>
-                    <p class="text-[#5C3A21] font-extrabold text-sm mt-1">Rp {{ number_format($product->harga_jual, 0, ',', '.') }}</p>
+                    
+                    <h4 class="font-bold text-sm tracking-wide text-[#3D2314] mb-1">{{ $product->nama }}</h4>
+                    
+                    @if($product->bahan)
+                        <p class="text-[11px] text-[#8C6D53] mt-0.5 line-clamp-2">
+                            <strong class="text-[#5C3A21]">Bahan:</strong> {{ $product->bahan }}
+                        </p>
+                    @endif
+
+                    @if($product->selai)
+                        <p class="text-[11px] text-[#8C6D53] mt-0.5 line-clamp-2">
+                            <strong class="text-[#5C3A21]">Filling:</strong> {{ $product->selai }}
+                        </p>
+                    @endif
+                    
+                    @if($product->deskripsi)
+                        <p class="text-[11px] text-[#6B4F3B] mt-1 line-clamp-2 italic">
+                            "{{ $product->deskripsi }}"
+                        </p>
+                    @endif
+
+                    <div class="mt-auto pt-3">
+                        <p class="text-[#5C3A21] font-extrabold text-sm">Rp {{ number_format($product->harga_jual, 0, ',', '.') }}</p>
+                    </div>
                 </div>
             @empty
                 <div class="col-span-full py-16 text-center bg-white rounded-2xl border border-[#EEDFC5]">
-                    <p class="text-[#8C6D53] text-sm uppercase tracking-widest">
+                    <p class="text-[#8C6D53] text-xs uppercase tracking-widest">
                         @if(request('search'))
                             Menu "{{ request('search') }}" tidak ditemukan.
                         @else
@@ -96,13 +118,33 @@
 
     <!-- Footer -->
     <footer class="bg-[#3D2314] text-[#FAF6F0] px-8 py-16 mt-20">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 mb-12 items-start">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 items-start">
+            <!-- Kolom 1: Tentang -->
             <div>
                 <h3 class="text-lg font-black tracking-widest uppercase mb-4 text-white">BUBU BAKERY</h3>
                 <p class="text-[#D3C5B4] text-xs leading-relaxed max-w-sm">
                     Pusat roti dan kue segar berkualitas tinggi. Sistem POS & Katalog Produk resmi Bubu Bakery.
                 </p>
             </div>
+
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-[#D3C5B4] mb-4">Kontak & Alamat</h4>
+                <ul class="space-y-2.5 text-xs text-[#D3C5B4]">
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-400 font-bold">📍</span>
+                        <span>Jl. Pelang No. 123, Kota Tasikmalaya</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-amber-400 font-bold">📞</span>
+                        <span>+62 812-3456-7890 (Admin / WhatsApp)</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-amber-400 font-bold">✉️</span>
+                        <span>info@bububakery.com</span>
+                    </li>
+                </ul>
+            </div>
+
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-[#D3C5B4] mb-4">Navigasi</h4>
                 <ul class="space-y-2 text-xs text-[#D3C5B4]">
@@ -112,6 +154,7 @@
                 </ul>
             </div>
         </div>
+
         <div class="max-w-7xl mx-auto pt-8 border-t border-[#5C3A21] flex flex-col md:flex-row justify-between items-center text-xs text-[#B59F89] gap-4">
             <p>&copy; 2026 Bubu Bakery. All Rights Reserved.</p>
             <p>Ujian Kompetensi Keahlian (UKK) PPLG</p>

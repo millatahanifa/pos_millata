@@ -16,7 +16,7 @@
     <div style="width: 100%; max-width: 850px;">
         <div class="custom-card p-5">
             <div class="row g-5 align-items-center">
-                {{-- Bagian Foto Produk (Diperbesar tinggi dan tampilannya) --}}
+                {{-- Bagian Foto Produk --}}
                 <div class="col-md-5 text-center">
                     @if($product->foto)
                         <img src="{{ asset('storage/'.$product->foto) }}" class="img-fluid rounded-4 shadow-sm" alt="{{ $product->nama }}" style="max-height: 280px; object-fit: cover; width: 100%; border: 1px solid #f1e5d7;">
@@ -28,7 +28,6 @@
                     @endif
                 </div>
 
-                {{-- Bagian Informasi Detail (Ukuran font teks diperbesar) --}}
                 <div class="col-md-7">
                     <h2 class="fw-bold mb-4" style="color: var(--primary-dark); font-size: 1.8rem;">{{ $product->nama }}</h2>
                     
@@ -36,6 +35,18 @@
                         <tr>
                             <th class="ps-0 py-2 text-muted" style="width: 35%; font-size: 1rem;">Dibuat oleh</th>
                             <td class="py-2 fw-semibold" style="color: var(--primary-dark); font-size: 1rem;">: {{ $product->user->name ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th class="ps-0 py-2 text-muted" style="font-size: 1rem;">Bahan Utama</th>
+                            <td class="py-2 fw-semibold" style="color: var(--primary-dark); font-size: 1rem;">: {{ $product->bahan ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th class="ps-0 py-2 text-muted" style="font-size: 1rem;">Selai / Filling</th>
+                            <td class="py-2 fw-semibold" style="color: var(--primary-dark); font-size: 1rem;">: {{ $product->selai ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th class="ps-0 py-2 text-muted" style="font-size: 1rem;">Deskripsi</th>
+                            <td class="py-2 text-muted" style="font-size: 0.95rem; white-space: pre-line;">: {{ $product->deskripsi ?? '-' }}</td>
                         </tr>
                         <tr>
                             <th class="ps-0 py-2 text-muted" style="font-size: 1rem;">Harga Pokok</th>
@@ -57,7 +68,6 @@
                 </div>
             </div>
 
-            {{-- Tombol Aksi Ubah --}}
             <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top" style="border-color: #faf0e6 !important;">
                 @can('update', $product)
                 <a href="{{ route('produk.edit', $product) }}" class="btn text-white fw-bold px-4 py-2" style="border-radius: 8px; background-color: #f59e0b; border: none; font-size: 0.95rem;">

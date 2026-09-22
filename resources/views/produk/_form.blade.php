@@ -46,7 +46,7 @@
     <input type="text" name="nama"
         class="form-control @error('nama') is-invalid @enderror"
         value="{{ old('nama', $product->nama ?? '') }}"
-        placeholder="Contoh: Roti Manis Cokelat"
+        placeholder="Contoh: Flower Bento Cake"
         style="border-color: #f1e5d7; padding: 0.65rem 1rem; border-radius: 12px; background-color: #fdfbf7;">
     @error('nama')
         <div class="invalid-feedback">
@@ -55,6 +55,57 @@
     @enderror
 </div>
 
+{{-- Bahan Utama --}}
+<div class="mb-3">
+    <label class="form-label fw-semibold" style="color: var(--primary-dark); font-size: 0.875rem;">
+        Bahan Utama
+    </label>
+    <input type="text" name="bahan"
+        class="form-control @error('bahan') is-invalid @enderror"
+        value="{{ old('bahan', $product->bahan ?? '') }}"
+        placeholder="Contoh: Tepung terigu, mentega, telur, cokelat"
+        style="border-color: #f1e5d7; padding: 0.65rem 1rem; border-radius: 12px; background-color: #fdfbf7;">
+    @error('bahan')
+        <div class="invalid-feedback">
+            {{ $message }}
+        </div>
+    @enderror
+</div>
+
+{{-- Jenis Selai / Filling --}}
+<div class="mb-3">
+    <label class="form-label fw-semibold" style="color: var(--primary-dark); font-size: 0.875rem;">
+        Jenis Selai / Filling
+    </label>
+    <input type="text" name="selai"
+        class="form-control @error('selai') is-invalid @enderror"
+        value="{{ old('selai', $product->selai ?? '') }}"
+        placeholder="Contoh: Choco Ganache / Selai Stroberi"
+        style="border-color: #f1e5d7; padding: 0.65rem 1rem; border-radius: 12px; background-color: #fdfbf7;">
+    @error('selai')
+        <div class="invalid-feedback">
+            {{ $message }}
+        </div>
+    @enderror
+</div>
+
+{{-- Deskripsi / Detail Kue --}}
+<div class="mb-3">
+    <label class="form-label fw-semibold" style="color: var(--primary-dark); font-size: 0.875rem;">
+        Deskripsi / Detail Kue
+    </label>
+    <textarea name="deskripsi" rows="3"
+        class="form-control @error('deskripsi') is-invalid @enderror"
+        placeholder="Soft sponge cake dengan hiasan..."
+        style="border-color: #f1e5d7; padding: 0.65rem 1rem; border-radius: 12px; background-color: #fdfbf7;">{{ old('deskripsi', $product->deskripsi ?? '') }}</textarea>
+    @error('deskripsi')
+        <div class="invalid-feedback">
+            {{ $message }}
+        </div>
+    @enderror
+</div>
+
+{{-- Harga Pokok & Harga Jual (Otomatis Margin 30%) --}}
 <div class="row g-3 mb-3">
     <div class="col-md-6">
         <label class="form-label fw-semibold" style="color: var(--primary-dark); font-size: 0.875rem;">
@@ -62,10 +113,10 @@
         </label>
         <div class="input-group">
             <span class="input-group-text" style="background-color: #faf5ee; border-color: #f1e5d7; border-radius: 12px 0 0 12px; color: var(--primary-dark); font-weight: 600; font-size: 0.85rem;">Rp</span>
-            <input type="number" name="harga_beli"
+            <input type="number" name="harga_beli" id="hargaPokok"
                 class="form-control @error('harga_beli') is-invalid @enderror"
                 value="{{ old('harga_beli', $product->harga_beli ?? '') }}"
-                placeholder="15000"
+                placeholder="69000"
                 style="border-color: #f1e5d7; padding: 0.65rem 1rem; border-radius: 0 12px 12px 0; background-color: #fdfbf7;">
         </div>
         @error('harga_beli')
@@ -74,17 +125,18 @@
             </div>
         @enderror
     </div>
+    
     <div class="col-md-6">
         <label class="form-label fw-semibold" style="color: var(--primary-dark); font-size: 0.875rem;">
-            Harga Jual
+            Harga Jual (Otomatis 30%)
         </label>
         <div class="input-group">
             <span class="input-group-text" style="background-color: #faf5ee; border-color: #f1e5d7; border-radius: 12px 0 0 12px; color: var(--primary-dark); font-weight: 600; font-size: 0.85rem;">Rp</span>
-            <input type="number" name="harga_jual"
+            <input type="number" name="harga_jual" id="hargaJual" readonly
                 class="form-control @error('harga_jual') is-invalid @enderror"
                 value="{{ old('harga_jual', $product->harga_jual ?? '') }}"
-                placeholder="20000"
-                style="border-color: #f1e5d7; padding: 0.65rem 1rem; border-radius: 0 12px 12px 0; background-color: #fdfbf7;">
+                placeholder="Otomatis"
+                style="border-color: #f1e5d7; padding: 0.65rem 1rem; border-radius: 0 12px 12px 0; background-color: #f4eee3;">
         </div>
         @error('harga_jual')
             <div class="invalid-feedback d-block">
@@ -130,4 +182,26 @@ function previewImage(input) {
         container.style.display = 'none';
     }
 }
+
+// Script Hitung Otomatis Harga Jual (Margin 30%)
+document.addEventListener('DOMContentLoaded', function () {
+    const inputHargaPokok = document.getElementById('hargaPokok');
+    const inputHargaJual = document.getElementById('hargaJual');
+    const marginKeuntungan = 0.30; // 30%
+
+    function hitungOtomatisHargaJual() {
+        let hargaPokok = parseFloat(inputHargaPokok.value) || 0;
+        if (hargaPokok > 0) {
+            let hargaJual = hargaPokok + (hargaPokok * marginKeuntungan);
+            inputHargaJual.value = Math.round(hargaJual);
+        } else {
+            inputHargaJual.value = '';
+        }
+    }
+
+    if (inputHargaPokok && inputHargaJual) {
+        hitungOtomatisHargaJual();
+        inputHargaPokok.addEventListener('input', hitungOtomatisHargaJual);
+    }
+});
 </script>

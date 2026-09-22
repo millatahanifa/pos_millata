@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ItemPenjualan extends Model
 {
-
     use HasFactory;
     
     protected $table = 'item_penjualan';
@@ -18,6 +17,7 @@ class ItemPenjualan extends Model
         'kuantitas',
         'harga_satuan',
         'subtotal',
+        'catatan_custom', 
     ];
 
     public function produk()

@@ -25,6 +25,7 @@
 @endif
 
 <div class="row g-4">
+    <!-- KOLOM KIRI: DAFTAR PRODUK -->
     <div class="col-lg-6">
         <div class="custom-card p-3 p-md-4" style="height: 78vh; display: flex; flex-direction: column; background: #fffaf5; border: 1px solid #f1e5d7; border-radius: 14px; box-shadow: 0 6px 18px rgba(58, 26, 5, 0.04);">
             <h5 class="fw-bold mb-3" style="color: var(--primary-dark, #3a1a05);">Daftar Produk</h5>
@@ -45,36 +46,55 @@
 
             <div class="pe-1" style="overflow-y: auto; flex-grow: 1;">
                 @foreach($products as $product)
-                <form method="POST" action="{{ route('itempenjualan.store') }}" class="p-2.5 mb-2 rounded-3 bg-white d-flex align-items-center justify-content-between gap-2" style="border: 1px solid #f1e5d7; box-shadow: 0 3px 10px rgba(58, 26, 5, 0.03);">
+                <form method="POST" action="{{ route('itempenjualan.store') }}" class="p-3 mb-2 rounded-3 bg-white" style="border: 1px solid #f1e5d7; box-shadow: 0 3px 10px rgba(58, 26, 5, 0.03);">
                     @csrf
                     <input type="hidden" name="penjualan_id" value="{{ $sale->id }}">
                     <input type="hidden" name="product_id" value="{{ $product->id }}">
 
-                    <div class="d-flex align-items-center gap-2 overflow-hidden" style="flex: 1;">
-                        <div class="rounded-3 overflow-hidden d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: #f7efe7; border: 1px solid #f1e5d7; flex-shrink: 0;">
-                            @if(!empty($product->foto))
-                                <img src="{{ asset('storage/' . $product->foto) }}" alt="{{ $product->nama }}" style="width: 100%; height: 100%; object-fit: cover;">
-                            @else
-                                <span class="text-muted" style="font-size: 0.6rem;">Foto</span>
-                            @endif
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                        <div class="d-flex align-items-center gap-2 overflow-hidden" style="flex: 1;">
+                            <div class="rounded-3 overflow-hidden d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: #f7efe7; border: 1px solid #f1e5d7; flex-shrink: 0;">
+                                @if(!empty($product->foto))
+                                    <img src="{{ asset('storage/' . $product->foto) }}" alt="{{ $product->nama }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                @else
+                                    <span class="text-muted" style="font-size: 0.6rem;">Foto</span>
+                                @endif
+                            </div>
+                            <div class="text-truncate">
+                                <div class="fw-semibold text-dark text-truncate" style="font-size: 0.875rem;">{{ $product->nama }}</div>
+                                <small class="text-muted text-truncate d-block" style="font-size: 0.75rem;">
+                                    Rp {{ number_format($product->harga_jual, 0, ',', '.') }} | Stok: {{ $product->stok }}
+                                </small>
+                            </div>
                         </div>
-                        <div class="text-truncate">
-                            <div class="fw-semibold text-dark text-truncate" style="font-size: 0.875rem;">{{ $product->nama }}</div>
-                            <small class="text-muted text-truncate d-block" style="font-size: 0.75rem;">
-                                Rp {{ number_format($product->harga_jual, 0, ',', '.') }} | Stok: {{ $product->stok }}
-                            </small>
+
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            {{-- Atribut max dihapus agar tidak muncul pop-up error bawaan browser --}}
+                            <input type="number" name="quantity" value="1" min="1"
+                                class="form-control form-control-sm text-center shadow-none {{ $sale->status === 'COMPLETED' ? 'readonly' : '' }}"
+                                style="width: 55px; border-radius: 8px; border-color: #f1e5d7; font-size: 0.85rem;">
+
+                            <button type="submit" class="btn btn-sm text-white {{ $sale->status === 'COMPLETED' ? 'disabled' : '' }}" 
+                                style="background: #3a1a05; border-radius: 8px; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.65rem;">
+                                Tambah
+                            </button>
                         </div>
                     </div>
 
-                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                        <input type="number" name="quantity" value="1" min="1" max="{{ $product->stok }}"
-                            class="form-control form-control-sm text-center shadow-none {{ $sale->status === 'COMPLETED' ? 'readonly' : '' }}"
-                            style="width: 55px; border-radius: 8px; border-color: #f1e5d7; font-size: 0.85rem;">
-
-                        <button type="submit" class="btn btn-sm text-white {{ $sale->status === 'COMPLETED' ? 'disabled' : '' }}" 
-                            style="background: #3a1a05; border-radius: 8px; font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.65rem;">
-                            Tambah
-                        </button>
+                    <!-- INPUT CUSTOM HARGA & CATATAN KUSTOM -->
+                    <div class="row g-2 mt-1 pt-2 border-top" style="border-color: #f9efe3 !important;">
+                        <div class="col-5">
+                            <input type="number" name="harga_custom" 
+                                class="form-control form-control-sm shadow-none" 
+                                placeholder="Harga (Opsional)" 
+                                style="font-size: 0.75rem; border-color: #f1e5d7; border-radius: 8px; background-color: #fdfbf7;">
+                        </div>
+                        <div class="col-7">
+                            <input type="text" name="catatan_custom" 
+                                class="form-control form-control-sm shadow-none" 
+                                placeholder="Catatan custom (warna, tulisan, dll)" 
+                                style="font-size: 0.75rem; border-color: #f1e5d7; border-radius: 8px; background-color: #fdfbf7;">
+                        </div>
                     </div>
                 </form>
                 @endforeach
@@ -82,6 +102,7 @@
         </div>
     </div>
 
+    <!-- KOLOM KANAN: KERANJANG BELANJA -->
     <div class="col-lg-6">
         <div class="custom-card p-3 p-md-4" style="height: 78vh; display: flex; flex-direction: column; background: #fffaf5; border: 1px solid #f1e5d7; border-radius: 14px; box-shadow: 0 6px 18px rgba(58, 26, 5, 0.04);">
             <h5 class="fw-bold mb-3" style="color: var(--primary-dark, #3a1a05);">Keranjang Belanja</h5>
@@ -109,7 +130,12 @@
                                             <span class="text-muted" style="font-size: 0.55rem;">Foto</span>
                                         @endif
                                     </div>
-                                    <span class="text-truncate text-dark" style="max-width: 110px; font-weight: 600;" title="{{ $item->produk->nama ?? '-' }}">{{ $item->produk->nama ?? '-' }}</span>
+                                    <div>
+                                        <span class="text-truncate text-dark d-block" style="max-width: 110px; font-weight: 600;" title="{{ $item->produk->nama ?? '-' }}">{{ $item->produk->nama ?? '-' }}</span>
+                                        @if(!empty($item->catatan_custom))
+                                            <small class="text-muted d-block" style="font-size: 0.7rem; font-style: italic;">Catatan: {{ $item->catatan_custom }}</small>
+                                        @endif
+                                    </div>
                                 </div>
                             </td>
                             <td class="px-3 py-2 text-muted" style="white-space: nowrap; font-size: 0.825rem;">Rp {{ number_format($item->harga_satuan, 0, ',', '.') }}</td>

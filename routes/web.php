@@ -7,6 +7,7 @@ use App\Http\Controllers\ItemPenjualanController;
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\RekapController;
 
 // Route untuk halaman utama pengunjung (Bisa diakses siapa saja tanpa login)
 Route::get('/', [ProdukController::class, 'katalogPengunjung'])->name('katalog');
@@ -26,6 +27,7 @@ Route::middleware('auth')->group(function () {
         return view('about');
     })->name('about');
 
+    // Route khusus Admin
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users');
         Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
@@ -34,10 +36,11 @@ Route::middleware('auth')->group(function () {
         Route::put('/users/update/{user}', [UserController::class, 'update'])->name('users.update');
         Route::delete('/users/destroy/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
-        // ---> RUTE REKAP PAKAI REKAPCONTROLLER <---
-        Route::get('/penjualan/rekap', [\App\Http\Controllers\RekapController::class, 'index'])->name('penjualan.rekap');
+        // Rute Rekap Bulanan Penjualan
+        Route::get('/penjualan/rekap', [RekapController::class, 'index'])->name('penjualan.rekap');
     });
     
+    // Route untuk Admin dan Kasir
     Route::middleware('role:admin,kasir')->group(function () {
         Route::resource('/produk', ProdukController::class);
         

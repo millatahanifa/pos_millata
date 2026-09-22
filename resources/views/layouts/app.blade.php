@@ -204,6 +204,15 @@
                         </a>
                     </li>
 
+                    {{-- MENU BARU: Rekap Bulanan (Khusus Admin) --}}
+                    @if(auth()->check() && (auth()->user()->role === 'admin' || auth()->user()->role?->name === 'admin'))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.penjualan.rekap') }}" class="nav-link-custom {{ Request::is('admin/penjualan/rekap*') ? 'active' : '' }}">
+                            Rekap Bulanan
+                        </a>
+                    </li>
+                    @endif
+
                     <li class="nav-item">
                         <a href="{{ route('about') }}" class="nav-link-custom {{ Request::is('about*') ? 'active' : '' }}">
                             Tentang

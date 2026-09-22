@@ -97,7 +97,7 @@
             <thead>
                 <tr style="background-color: #faf5ee;">
                     <th scope="col" style="color: #78350f; font-size: 0.775rem; font-weight: 800; text-transform: uppercase; padding: 0.8rem 0.75rem; border-bottom: 1px solid #f1e5d7; white-space: nowrap;">No</th>
-                    <th scope="col" style="color: #78350f; font-size: 0.775rem; font-weight: 800; text-transform: uppercase; padding: 0.8rem 0.75rem; border-bottom: 1px solid #f1e5d7;">Produk</th>
+                    <th scope="col" style="color: #78350f; font-size: 0.775rem; font-weight: 800; text-transform: uppercase; padding: 0.8rem 0.75rem; border-bottom: 1px solid #f1e5d7;">Produk & Catatan</th>
                     <th scope="col" style="color: #78350f; font-size: 0.775rem; font-weight: 800; text-transform: uppercase; padding: 0.8rem 0.75rem; border-bottom: 1px solid #f1e5d7; white-space: nowrap;">Harga Satuan</th>
                     <th scope="col" style="color: #78350f; font-size: 0.775rem; font-weight: 800; text-transform: uppercase; padding: 0.8rem 0.75rem; border-bottom: 1px solid #f1e5d7; white-space: nowrap;">Jumlah</th>
                     <th scope="col" class="text-end" style="color: #78350f; font-size: 0.775rem; font-weight: 800; text-transform: uppercase; padding: 0.8rem 0.75rem; border-bottom: 1px solid #f1e5d7; white-space: nowrap;">Subtotal</th>
@@ -107,7 +107,7 @@
                 @forelse($penjualan->itemPenjualan as $item)
                 <tr>
                     <td class="fw-bold" style="padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">{{ $loop->iteration }}</td>
-                    <td class="fw-semibold" style="padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6;" title="{{ $item->produk?->nama ?? 'Produk Dihapus' }}">
+                    <td class="fw-semibold" style="padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6;">
                         <div class="d-flex align-items-center gap-2">
                             <div class="rounded-3 overflow-hidden d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: #f7efe7; border: 1px solid #f1e5d7; flex-shrink: 0;">
                                 @if(!empty($item->produk?->foto))
@@ -116,7 +116,12 @@
                                     <span class="text-muted" style="font-size: 0.65rem;">Foto</span>
                                 @endif
                             </div>
-                            <span>{{ $item->produk?->nama ?? 'Produk Dihapus' }}</span>
+                            <div>
+                                <span>{{ $item->produk?->nama ?? 'Produk Dihapus' }}</span>
+                                @if(!empty($item->catatan_custom))
+                                    <div class="text-danger" style="font-size: 0.75rem; font-style: italic; font-weight: normal;">Req: {{ $item->catatan_custom }}</div>
+                                @endif
+                            </div>
                         </div>
                     </td>
                     <td style="padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #3a1a05; border-bottom: 1px solid #FAF0E6; white-space: nowrap;">
