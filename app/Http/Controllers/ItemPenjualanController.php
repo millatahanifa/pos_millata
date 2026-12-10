@@ -14,43 +14,51 @@ class ItemPenjualanController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'penjualan_id'   => 'required|exists:penjualan,id',
-            'product_id'     => 'required|exists:produk,id',
-            'quantity'       => 'required|integer|min:1',
-            'harga_custom'   => 'nullable|numeric|min:0', // <-- Validasi harga custom fleksibel
-            'catatan_custom' => 'nullable|string'        // <-- Validasi catatan custom
+            'penjualan_id' => 'required|exists:penjualan,id',
+            'product_id'   => 'required|exists:produk,id',
+            'quantity'     => 'required|integer|min:1'
         ]);
 
-        $product = Produk::findOrFail($request->product_id);
+        DB::transaction(function () use ($request) {
+            $sale = Penjualan::where('id', $request->penjualan_id)
+                ->where('status', 'OPEN')
+                ->firstOrFail();
 
-        if ($product->stok < $request->quantity) {
-            return back()->with('error', 'Stok produk tidak mencukupi!');
-        }
+            $product = Produk::lockForUpdate()->findOrFail($request->product_id);
 
-        // Tentukan harga satuan: pakai harga custom jika diisi kasir, jika tidak pakai harga asli produk
-        $hargaSatuan = $request->filled('harga_custom') ? $request->harga_custom : $product->harga_jual;
+            if ($product->stok < $request->quantity) {
+                throw ValidationException::withMessages([
+                    'product_id' => 'Stok produk tidak mencukupi.'
+                ]);
+            }
 
-        DB::transaction(function () use ($request, $product, $hargaSatuan) {
-            // Kurangi stok produk
             $product->decrement('stok', $request->quantity);
 
-            // Simpan ke item_penjualan beserta harga satuan, subtotal, dan catatan custom
-            $item = ItemPenjualan::create([
-                'penjualan_id'   => $request->penjualan_id,
-                'produk_id'      => $product->id,
-                'kuantitas'      => $request->quantity,
-                'harga_satuan'   => $hargaSatuan,
-                'subtotal'       => $hargaSatuan * $request->quantity,
-                'catatan_custom' => $request->catatan_custom,
-            ]);
+            $item = ItemPenjualan::where('penjualan_id', $sale->id)
+                ->where('produk_id', $product->id)
+                ->lockForUpdate()
+                ->first();
 
-            // Update total pembayaran di tabel penjualan secara otomatis
-            $item->penjualan->update([
-                'total_pembayaran' => $item->penjualan->itemPenjualan()->sum('subtotal')
-            ]);
+            if ($item) {
+                $item->kuantitas += $request->quantity;
+                $item->subtotal = $item->kuantitas * $item->harga_satuan;
+                $item->save();
+            } else {
+                ItemPenjualan::create([
+                    'penjualan_id' => $sale->id,
+                    'produk_id'    => $product->id,
+                    'kuantitas'    => $request->quantity,
+                    'harga_satuan' => $product->harga_jual,
+                    'subtotal'     => $request->quantity * $product->harga_jual,
+                ]);
+            }
+
+            $sale->total_pembayaran = $sale->itemPenjualan()->sum('subtotal');
+            $sale->save();
         });
 
-        return back()->with('success', 'Produk berhasil ditambahkan ke keranjang.');
+        return redirect()->route('penjualan.pos', $request->penjualan_id)
+                         ->with('success', 'Item berhasil ditambahkan');
     }
 
     public function update(Request $request, ItemPenjualan $itempenjualan)

@@ -213,11 +213,11 @@
                     </li>
                     @endif
 
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a href="{{ route('about') }}" class="nav-link-custom {{ Request::is('about*') ? 'active' : '' }}">
                             Tentang
                         </a>
-                    </li>
+                    </li> -->
                 </ul>
 
                 <div class="d-flex align-items-center mt-2 mt-lg-0">
